@@ -1,0 +1,163 @@
+/*
+  Variante B mejorada — diseño moderno con degradado 3 colores,
+  mejor jerarquía visual y UX más clara
+*/
+
+:root {
+  --grad-1: #ff7a18;
+  --grad-2: #ff3c38;
+  --grad-3: #ff006e;
+}
+
+/* 🌈 HEADER con degradado 3 colores */
+body[data-ab-variant="b"] .header {
+  background: linear-gradient(135deg, var(--grad-1), var(--grad-2), var(--grad-3));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  border-bottom: none;
+}
+
+body[data-ab-variant="b"] .header h1 {
+  color: #fff;
+}
+
+/* 🔥 PASOS más claros */
+body[data-ab-variant="b"] .step {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+body[data-ab-variant="b"] .step.active {
+  background: #fff;
+  color: #ff3c38;
+  font-weight: 600;
+}
+
+body[data-ab-variant="b"] .step.active .step-ico {
+  filter: none;
+}
+
+/* 📦 GRID de restaurantes */
+body[data-ab-variant="b"] .lista-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+@media (max-width: 420px) {
+  body[data-ab-variant="b"] .lista-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 🧱 CARDS modernas */
+body[data-ab-variant="b"] .card-rest {
+  border-radius: 16px;
+  overflow: hidden;
+  border: none;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+body[data-ab-variant="b"] .card-rest:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+}
+
+body[data-ab-variant="b"] .card-rest__media img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+body[data-ab-variant="b"] .card-rest__body {
+  padding: 0.6rem;
+  text-align: center;
+}
+
+/* 🍔 LISTA DE PLATOS más limpia */
+body[data-ab-variant="b"] .plato-row {
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* 💰 PRECIOS */
+body[data-ab-variant="b"] .plato-precio,
+body[data-ab-variant="b"] .resumen-precio {
+  color: #ff3c38;
+  font-weight: bold;
+}
+
+/* ➕ BOTONES agregar */
+body[data-ab-variant="b"] .btn-mini {
+  background: linear-gradient(135deg, var(--grad-2), var(--grad-3));
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+}
+
+body[data-ab-variant="b"] .btn-mini:hover {
+  transform: scale(1.1);
+}
+
+/* 🛒 BOTÓN CARRITO (MUCHO más visible) */
+body[data-ab-variant="b"] .sticky-cta {
+  background: transparent;
+  border: none;
+}
+
+body[data-ab-variant="b"] #btn-carrito {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--grad-1), var(--grad-2), var(--grad-3));
+  color: #fff;
+  border: none;
+  box-shadow: 0 6px 16px rgba(255, 60, 56, 0.4);
+}
+
+/* 🧾 RESUMEN */
+body[data-ab-variant="b"] .resumen-line {
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.5rem;
+  margin-bottom: 0.4rem;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* 💳 BOTÓN PRINCIPAL */
+body[data-ab-variant="b"] .btn-primary {
+  background: linear-gradient(135deg, var(--grad-2), var(--grad-3));
+  border-radius: 10px;
+  padding: 0.7rem 1.3rem;
+  font-size: 0.95rem;
+}
+
+body[data-ab-variant="b"] .btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+/* 🔙 BOTÓN VOLVER menos confuso */
+body[data-ab-variant="b"] .link-back.confusing {
+  float: none;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: #ff3c38;
+  font-weight: 500;
+}
+
+/* 📱 TOTAL */
+body[data-ab-variant="b"] .total-line {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
